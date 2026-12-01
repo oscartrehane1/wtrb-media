@@ -30,6 +30,8 @@ export type PortfolioProject = {
   caseStudySlug?: string;
   films?: CaseStudyFilm[];
   creativeApproach?: string;
+  overview?: string;
+  capabilityGroups?: { title: string; description: string }[];
   capabilities?: readonly string[];
   year?: number;
 };

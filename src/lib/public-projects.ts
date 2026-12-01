@@ -1,4 +1,4 @@
-import { dearEvanHansenStudy, dearEvanHansenCard, dearEvanHansenMediaApproved, dearEvanHansenMediaSlug, dearEvanHansenFilms, dearEvanHansenManifest } from "@/content/dear-evan-hansen";
+import { dearEvanHansenStudy, dearEvanHansenCard, dearEvanHansenMediaApproved, dearEvanHansenMediaSlug, dearEvanHansenFilms, dearEvanHansenManifest, dearEvanHansenOverview, dearEvanHansenCapabilities } from "@/content/dear-evan-hansen";
 import "server-only";
 import { cache } from "react";
 import { caseStudies } from "@/content/case-studies";
@@ -51,7 +51,7 @@ export const getPublicProjects = cache(async () => {
   theatreMedia.vertical = theatreMedia.vertical.map(film => ({ ...film, ...dearEvanHansenFilms[film.id as keyof typeof dearEvanHansenFilms] }));
   if (dearEvanHansenMediaApproved) projects.push({ slug: dearEvanHansenStudy.slug, featured: false, displayOrder: 1,
     study: dearEvanHansenStudy, media: theatreMedia,
-    card: { ...dearEvanHansenCard, year: 2026, films: [...theatreMedia.vertical, ...(theatreMedia.landscape ? [theatreMedia.landscape] : []), ...(theatreMedia.additionalLandscape ?? [])], creativeApproach: dearEvanHansenStudy.creativeStrategy, capabilities: ["Live performance cinematography", "Promotional filmmaking", "Social media content", "Vox pop interviews", "Creative editing", "Audio restoration and mastering", "Sound design", "Motion graphics", "Rotoscoping and compositing", "Visual finishing"], video: theatreMedia.vertical[0]?.video ?? null, poster: theatreMedia.vertical[0]?.poster ?? null } });
+    card: { ...dearEvanHansenCard, year: 2026, overview: dearEvanHansenOverview, capabilityGroups: dearEvanHansenCapabilities, films: [...theatreMedia.vertical, ...(theatreMedia.landscape ? [theatreMedia.landscape] : []), ...(theatreMedia.additionalLandscape ?? [])], creativeApproach: dearEvanHansenStudy.creativeStrategy, capabilities: ["Live performance cinematography", "Promotional filmmaking", "Social media content", "Vox pop interviews", "Creative editing", "Audio restoration and mastering", "Sound design", "Motion graphics", "Rotoscoping and compositing", "Visual finishing"], video: theatreMedia.vertical[0]?.video ?? null, poster: theatreMedia.vertical[0]?.poster ?? null } });
   return orderProjects(projects.map(project => ({ ...project, card: { ...project.card,
     films: project.card.films ?? [...(project.media.landscape ? [project.media.landscape] : []), ...(project.media.additionalLandscape ?? []), ...project.media.vertical],
     creativeApproach: project.card.creativeApproach ?? project.study.creativeStrategy,

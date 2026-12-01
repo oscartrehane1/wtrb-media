@@ -1,5 +1,6 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef } from "react";
 import { useState } from "react";
@@ -40,65 +41,35 @@ export function VideoDialog({ project, onClose }: VideoDialogProps) {
     if (videoRef.current) videoRef.current.currentTime = 0;
   }, [project]);
 
-  return (
-    <AnimatePresence>
-      {project ? (
-        <motion.div
-          className="media-dialog"
-          initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.25 }}
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) stableClose();
-          }}
-        >
-          <div
-            ref={dialogRef}
-            className="media-dialog__panel"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="video-dialog-title"
-          >
-            <button className="media-dialog__close" type="button" onClick={stableClose} aria-label="Close video player">
-              Close <span aria-hidden="true">×</span>
-            </button>
-            <div className="media-dialog__stage" style={{ aspectRatio: (current ?? project).aspectRatio.replace(":", " / ") }}>
-              {project.youtubeVideoId ? (
-                <PrivateYouTubePlayer key={project.id} videoId={project.youtubeVideoId} title={`${project.title} video player`} />
-              ) : current?.video ? (
-                <video
-                  key={film?.id ?? project.id}
-                  ref={videoRef}
-                  controls
-                  muted
-                  playsInline
-                  preload={project.films ? "none" : "metadata"}
-                  poster={current?.poster ?? undefined}
-                >
-                  <source src={current.video.src} type={current.video.type} />
-                  Your browser does not support embedded video.
-                </video>
-              ) : project.externalUrl ? (
-                <a className="media-dialog__external" href={project.externalUrl} target="_blank" rel="noreferrer">
-                  Watch film on external player <span aria-hidden="true">↗</span>
-                </a>
-              ) : (
-                <div className="media-dialog__empty"><p>Film coming soon</p></div>
-              )}
+  if (typeof document === "undefined") return null;
+  return createPortal(<AnimatePresence>{project && current ? <motion.div
+    className="project-backdrop" initial={{ opacity: reduceMotion ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+    transition={{ duration: reduceMotion ? 0 : .18 }} onMouseDown={event => { if (event.target === event.currentTarget) stableClose(); }}>
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="video-dialog-title"
+      className={`project-dialog project-dialog--${current.aspectRatio === "9:16" ? "portrait" : "landscape"}`}>
+      <div className="project-dialog__toolbar"><button type="button" onClick={stableClose} aria-label="Close video player">Close <span aria-hidden="true">×</span></button></div>
+      <div className="project-dialog__body">
+        <header className="project-dialog__header"><p className="eyebrow">{project.category}</p><h1 id="video-dialog-title">{project.title}</h1><p className="project-meta">{project.clientType}{project.year ? ` · ${project.year}` : ""}</p></header>
+        <div className="project-dialog__grid">
+          <section className="project-dialog__film" aria-label="Project films">
+            <div className="project-dialog__player" style={{ aspectRatio: current.aspectRatio.replace(":", "/") }}>
+              {project.youtubeVideoId ? <PrivateYouTubePlayer key={project.id} videoId={project.youtubeVideoId} title={project.title} /> : current.video ?
+              <video key={film?.id ?? project.id} ref={videoRef} controls muted playsInline preload="none" poster={current.poster ?? undefined} aria-label={film?.label ?? project.title}>
+                <source src={current.video.src} type={current.video.type} />Your browser does not support embedded video.
+              </video> : project.externalUrl ? <a href={project.externalUrl} target="_blank" rel="noreferrer">Watch film</a> : <p>Film unavailable.</p>}
             </div>
-            <div className="media-dialog__caption">
-              <div><p>{project.category}</p><h2 id="video-dialog-title">{project.title}</h2></div>
-              <p>{project.clientType}{project.year ? ` · ${project.year}` : ""}</p>
-              <p>{project.description}</p>
-              {project.films ? <div aria-label="Project films">{project.films.map((item, index) => <button className="button" type="button" key={item.id} aria-pressed={film?.id === item.id} onClick={() => { videoRef.current?.pause(); setFilmId(item.id); }}>{item.label}{index === 0 ? " · Primary film" : ""}</button>)}<p>{film?.description}</p></div> : null}
-              {project.creativeApproach ? <section><h3>Creative approach</h3><p>{project.creativeApproach}</p></section> : null}
-              {project.capabilities ? <section><h3>Production capabilities</h3><ul>{project.capabilities.map(item => <li key={item}>{item}</li>)}</ul></section> : null}
-            </div>
+            {film ? <h2 className="project-dialog__film-title">{film.label}</h2> : null}
+            {project.films && project.films.length > 1 ? <div className="film-selector" aria-label="Choose a film">{project.films.map((item,index) => <button key={item.id} type="button" aria-pressed={film?.id === item.id} onClick={() => { videoRef.current?.pause(); setFilmId(item.id); }}><span>{String(index + 1).padStart(2,"0")}</span> {item.label}</button>)}</div> : null}
+            {film?.description ? <p className="supporting-text">{film.description}</p> : null}
+          </section>
+          <div className="project-dialog__editorial">
+            <section><h2>Project overview</h2>{(project.overview ?? project.description).split("\n\n").map((paragraph,index)=><p key={index}>{paragraph}</p>)}</section>
+            {project.creativeApproach ? <section><h2>Creative approach</h2>{project.creativeApproach.split("\n\n").map((paragraph,index)=><p key={index}>{paragraph}</p>)}</section> : null}
+            {project.capabilityGroups?.length ? <section className="capability-groups"><h2>Production capabilities</h2>{project.capabilityGroups.map(group=><div key={group.title}><h3>{group.title}</h3><p>{group.description}</p></div>)}</section> : project.capabilities?.length ? <section className="capability-groups"><h2>Production capabilities</h2><ul>{project.capabilities.map(item=><li key={item}>{item}</li>)}</ul></section> : null}
+            <section className="project-enquiry"><h2>Have a story worth sharing?</h2><p>Let’s talk about your next production.</p><Link className="button button--light" href="/#contact" onClick={stableClose}>Start a project</Link></section>
           </div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
-  );
+        </div>
+      </div>
+    </div>
+  </motion.div> : null}</AnimatePresence>, document.body);
 }

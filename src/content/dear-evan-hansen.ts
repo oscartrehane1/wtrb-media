@@ -14,7 +14,7 @@ export const dearEvanHansenStudy: CaseStudy = {
   summary: "Promotional films for Milton Musical Society’s 2026 production of Dear Evan Hansen, capturing the emotion, energy and storytelling of live musical theatre in the United Kingdom.",
   objective: "Create distinct promotional films for the final performance and a lasting celebration of the completed production, without claiming measurable ticket sales results or responsibility for the wider marketing campaign.",
   targetAudience: "The cast and production team for the private recording; theatre audiences for the promotional films, subject to permission.",
-  creativeStrategy: "Themes of digital communication, human connection and belonging informed a cohesive visual identity. Custom animated review graphics reference digital interfaces, combining illuminated scanning effects with bespoke sound design. The flagship recap concludes with manually rotoscoped title typography integrated into a moment between Evan and Zoe.",
+  creativeStrategy: "The production’s themes of digital communication, human connection and belonging informed the visual identity of the films.\n\nCustom animated review graphics draw inspiration from digital interfaces, combining illuminated scanning effects with bespoke sound design. Cinematic lighting enhancement preserves the atmosphere of the original stage production, whilst detailed audio restoration creates a more polished listening experience.\n\nThe flagship recap concludes with manually rotoscoped typography, integrating the production’s title into an intimate moment between the central characters.",
   productionApproach: "Live performance cinematography and audience interviews combine with creative editing, motion graphics and compositing. Cinematic lighting enhancement preserves the theatrical lighting design, while audio restoration, mastering and detailed sound design translate the live experience into polished digital content.",
   deliverables: ["Production Recap — flagship vertical promotional film", "Final Performance Promo — vertical social film"],
   distributionChannels: [], successMeasures: [],
@@ -42,3 +42,10 @@ export const dearEvanHansenManifest = {
   deliverables: [...dearEvanHansenStudy.deliverables], displayOrder: 1, featured: false,
   publicationStatus: "published" as const,
 };
+
+export const dearEvanHansenOverview = "A collection of promotional films created for Milton Musical Society’s 2026 production of Dear Evan Hansen, capturing the emotion, energy and storytelling of live musical theatre.\n\nCombining performance cinematography, audience interviews, bespoke motion graphics and detailed audio post-production, the project translates the theatrical experience into engaging digital content.\n\nFrom promoting the final performance to celebrating the completed production, each film was crafted with a distinct purpose whilst maintaining a cohesive visual identity inspired by the show itself.";
+export const dearEvanHansenCapabilities = [
+ { title: "Production", description: "Live performance cinematography, promotional filmmaking and audience interviews." },
+ { title: "Post-production", description: "Creative editing, colour grading, audio restoration, mastering and bespoke sound design." },
+ { title: "Creative", description: "Social media content, motion graphics, rotoscoping and compositing." },
+];
