@@ -38,7 +38,7 @@ export const dearEvanHansenManifest = {
   subtitle: "Theatrical promotional filmmaking", sector: "Theatre & Live Events",
   projectType: "Theatrical promotional filmmaking", status: "commissioned" as const,
   summary: dearEvanHansenStudy.summary, campaignObjective: dearEvanHansenStudy.objective,
-  targetAudience: dearEvanHansenStudy.targetAudience, creativeStrategy: dearEvanHansenStudy.creativeStrategy,
+  targetAudience: dearEvanHansenStudy.targetAudience, creativeStrategy: dearEvanHansenStudy.creativeStrategy.replace(/\s+/g, " "),
   deliverables: [...dearEvanHansenStudy.deliverables], displayOrder: 1, featured: false,
   publicationStatus: "published" as const,
 };
