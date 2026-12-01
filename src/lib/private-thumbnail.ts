@@ -12,7 +12,7 @@ export async function servePrivateThumbnail(request: Request, filename: string, 
 }
 
 /** Caller must validate the name and authorise publication before calling. */
-export async function streamApprovedThumbnail(request: Request, filename: string, store: ThumbnailStore) {
+export async function streamApprovedThumbnail(request: Request, filename: string, store: ThumbnailStore, maxBytes = 8 * 1024 * 1024) {
   const headers = new Headers({ "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
   try {
     const metadata = await store.metadata(filename);
@@ -23,7 +23,7 @@ export async function streamApprovedThumbnail(request: Request, filename: string
     // Permit only this raster exception, never arbitrary MIME types or SVG.
     const pngAlias = expectedType === "image/jpeg" && type === "image/png";
     if (type !== expectedType && !pngAlias) return new Response(null, { status: 415, headers });
-    if (metadata.size > 8 * 1024 * 1024) return new Response(null, { status: 413, headers });
+    if (metadata.size > maxBytes) return new Response(null, { status: 413, headers });
     headers.set("Content-Type", type);
     headers.set("ETag", metadata.etag);
     if (request.method === "HEAD") return new Response(null, { headers });
@@ -38,7 +38,7 @@ export async function streamApprovedThumbnail(request: Request, filename: string
           const { done, value } = await reader.read();
           if (done) break;
           size += value.byteLength;
-          if (size > 8 * 1024 * 1024) {
+          if (size > maxBytes) {
             await reader.cancel();
             return new Response(null, { status: 413, headers });
           }
