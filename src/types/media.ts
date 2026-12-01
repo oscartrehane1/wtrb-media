@@ -82,6 +82,9 @@ export type CaseStudyPhoto = { id: string; src: string; alt: string; caption: st
 export type ResolvedCaseStudyMedia = { landscape: CaseStudyFilm | null; additionalLandscape?: CaseStudyFilm[]; vertical: CaseStudyFilm[]; photography: CaseStudyPhoto[] };
 
 export type PhotographyItem = {
+  category?: string;
+  independent?: boolean;
+  description?: string;
   id: string;
   src: string | null;
   alt: string;

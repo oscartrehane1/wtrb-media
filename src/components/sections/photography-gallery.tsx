@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useDialog } from "@/components/media/use-dialog";
@@ -70,7 +71,7 @@ export function PhotographyGallery({ items }: PhotographyGalleryProps) {
 
   return (
     <section id="photography" className="section section--photography" aria-labelledby="photography-title">
-      <Reveal className="page-shell"><div id="photography-title"><SectionHeading eyebrow="Photography" title="Still moments with a sense of movement." description="Landscape, adventure and commercial imagery created on location." /></div></Reveal>
+      <Reveal className="page-shell"><div id="photography-title"><SectionHeading eyebrow="Photography" title="Still moments with a sense of movement." description="Outdoor, brand and event photography with a sense of place and purpose." /></div></Reveal>
       <div className="gallery-controls page-shell">
         <p><span>{String(activeIndex + 1).padStart(2, "0")}</span> / {String(items.length).padStart(2, "0")}</p>
         <div>
@@ -78,24 +79,24 @@ export function PhotographyGallery({ items }: PhotographyGalleryProps) {
           <button type="button" onClick={() => goTo(activeIndex + 1)} aria-label="Next photograph">→</button>
         </div>
       </div>
-      <div ref={trackRef} className="photo-gallery" aria-label="Photography gallery">
+      <div ref={trackRef} className="photo-gallery" style={{ gridTemplateColumns: items.slice(0, 3).map(item => `${item.width / item.height}fr`).join(" ") }} aria-label="Photography gallery">
         {items.map((item, index) => (
-          <figure className="photo-slide" key={item.id} data-index={index}>
+          <figure className={`photo-slide${item.height > item.width ? " photo-slide--portrait" : ""}`} key={item.id} data-index={index}>
             <button type="button" className="photo-slide__button" onClick={() => setLightboxIndex(index)} aria-label={`Expand ${item.caption}`}>
               <span className="photo-slide__media" style={{ aspectRatio: `${item.width} / ${item.height}` }}>
                 {item.src ? (
-                  <Image src={item.src} alt={item.alt} fill sizes="(min-width: 768px) 65vw, 88vw" />
+                  <Image src={item.src} alt={item.alt} fill sizes="(min-width: 1200px) 45vw, (min-width: 900px) 48vw, 88vw" />
                 ) : (
                   <span className="photo-slide__placeholder" aria-hidden="true"><span>{String(index + 1).padStart(2, "0")}</span></span>
                 )}
               </span>
             </button>
-            <figcaption><span>{item.caption}</span>{item.location ? <span>{item.location}</span> : null}</figcaption>
+            <figcaption><span>{item.caption}</span>{item.category ? <span>{item.category}</span> : null}{item.independent ? <small>Independent creative work</small> : null}{item.location ? <span>{item.location}</span> : null}</figcaption>
           </figure>
         ))}
       </div>
 
-      <AnimatePresence>
+      {typeof document !== "undefined" ? createPortal(<AnimatePresence>
         {lightboxItem ? (
           <motion.div className="lightbox" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="presentation">
             <div ref={lightboxRef} className="lightbox__inner" role="dialog" aria-modal="true" aria-label={`${lightboxItem.caption} expanded view`}>
@@ -108,13 +109,13 @@ export function PhotographyGallery({ items }: PhotographyGalleryProps) {
                 )}
               </div>
               <div className="lightbox__footer">
-                <p>{lightboxItem.caption}<small>{lightboxItem.location}</small></p>
+                <div className="lightbox__caption"><p>{lightboxItem.caption}<small>{[lightboxItem.category, lightboxItem.independent ? "Independent creative work" : null, lightboxItem.location].filter(Boolean).join(" · ")}</small></p>{lightboxItem.description ? <p className="lightbox__description">{lightboxItem.description}</p> : null}</div>
                 <div><button type="button" onClick={() => setLightboxIndex((lightboxIndex! - 1 + items.length) % items.length)} aria-label="Previous photograph">←</button><span>{lightboxIndex! + 1} / {items.length}</span><button type="button" onClick={() => setLightboxIndex((lightboxIndex! + 1) % items.length)} aria-label="Next photograph">→</button></div>
               </div>
             </div>
           </motion.div>
         ) : null}
-      </AnimatePresence>
+      </AnimatePresence>, document.body) : null}
     </section>
   );
 }

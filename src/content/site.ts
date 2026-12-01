@@ -42,11 +42,11 @@ export const serviceCategories = [
 ] as const;
 
 export const approachStages = [
-  { title: "Discover", description: "Understand the brand, audience, challenge and commercial objective." },
-  { title: "Plan", description: "Develop the campaign concept, creative direction, deliverables and production plan." },
-  { title: "Create", description: "Produce and edit compelling films, photography and content assets." },
-  { title: "Launch", description: "Prepare and coordinate content for its intended channels and campaign rollout." },
-  { title: "Learn", description: "Review performance against agreed objectives and identify opportunities to improve." },
+  { title: "Discover", description: "Understand the brand, audience, challenge and commercial objectives." },
+  { title: "Plan", description: "Develop the concept, creative direction, deliverables and production plan." },
+  { title: "Create", description: "Produce and refine compelling films, photography and creative content." },
+  { title: "Launch", description: "Prepare content for its intended channels and support campaign rollout where included in the project scope." },
+  { title: "Learn", description: "Review performance where measurement is included and identify opportunities for improvement." },
 ] as const;
 
 export const sectors = [

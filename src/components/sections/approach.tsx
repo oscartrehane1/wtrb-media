@@ -5,7 +5,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 export function Approach() {
   return (
     <section id="approach" className="section section--approach page-shell" aria-labelledby="approach-title">
-      <Reveal><div id="approach-title"><SectionHeading eyebrow="Our approach" title="From concept to campaign." description="Every great campaign starts with a purpose." /></div></Reveal>
+      <Reveal><div id="approach-title"><SectionHeading eyebrow="Our approach" title="From concept to campaign." description="Every great campaign starts with a purpose. Our approach brings strategy, creativity and production together." /></div></Reveal>
       <Reveal delay={0.05}>
         <ol className="approach-list">
           {approachStages.map((stage, index) => (

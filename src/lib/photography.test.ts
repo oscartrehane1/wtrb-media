@@ -18,3 +18,14 @@ test("photography permits bounded originals without changing other thumbnail lim
   assert.equal((await streamApprovedThumbnail(request, "image.jpg", { ...store, metadata: async () => ({ size: 17 * 1024 * 1024, contentType: "image/jpeg", etag: "large" }) }, 16 * 1024 * 1024)).status, 413);
   assert.equal((await streamApprovedThumbnail(request, "image.jpg", { ...store, metadata: async () => ({ size: 10, contentType: "image/svg+xml", etag: "unsafe" }) }, 16 * 1024 * 1024)).status, 415);
 });
+
+test("curated photography preserves native dimensions and independent-work attribution", async () => {
+  const { photographyItems } = await import("../content/photography.ts");
+  assert.deepEqual(photographyItems.map(item => [item.width, item.height]), [[3448,4592],[4592,3448],[2584,4592]]);
+  assert.deepEqual(photographyItems.map(item => Boolean(item.independent)), [true,true,false]);
+  for (const item of photographyItems) {
+    assert.ok(item.alt.length > 30);
+    assert.ok(photographyFilenames.includes(item.src!.split("/").pop()!));
+  }
+  assert.match(photographyItems[1].description!, /not commissioned or endorsed/);
+});

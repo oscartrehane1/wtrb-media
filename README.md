@@ -269,3 +269,7 @@ Use the source image's real dimensions. Reorder the array to change gallery orde
 - Posters: compressed JPEG, WebP, or AVIF matching the film's aspect ratio.
 - Photography: retain enough resolution for the expanded viewer and export an efficient web format.
 - Never commit camera masters or other oversized production media to Git.
+
+### Public photography selection
+
+The curated homepage photographs are listed in `src/content/photography.ts`, with truthful intrinsic dimensions, alt text and independent-work labels. Their exact approved filenames are served from the private `projects/photography/` Blob prefix through `/api/photography/[filename]`; other filenames return 404. Originals are bounded to 16 MiB on this route and Next.js supplies resized, lazy-loaded gallery/lightbox images. The existing 8 MiB limit remains unchanged on portfolio thumbnail routes. Keep JPEG exports web-sized where possible. Adding another public photograph requires adding its approved filename and metadata to this list; simply uploading a private file does not publish it.

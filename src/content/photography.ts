@@ -1,39 +1,37 @@
 import type { PhotographyItem } from "@/types/media";
 
-/**
- * Demonstration entries preserve a varied editorial rhythm without using stock
- * imagery. Replace `src: null` with an approved image path and write factual alt
- * text. Reorder this array to change the gallery sequence.
- */
-export const photographyItems: PhotographyItem[] = [
-  {
-    id: "demonstration-landscape",
-    src: null,
-    alt: "Demonstration landscape image position",
-    caption: "Landscape study",
-    location: "Location to be confirmed",
-    width: 1800,
-    height: 1200,
-  },
-  {
-    id: "demonstration-portrait",
-    src: null,
-    alt: "Demonstration portrait image position",
-    caption: "Human in the landscape",
-    location: "Location to be confirmed",
-    width: 1200,
-    height: 1600,
-  },
-  {
-    id: "demonstration-square",
-    src: null,
-    alt: "Demonstration square image position",
-    caption: "Details from the field",
-    location: "Location to be confirmed",
-    width: 1400,
-    height: 1400,
-  },
-];
-
 /** Exact, owner-approved public photographs; never expose arbitrary Blob paths. */
 export const photographyFilenames: readonly string[] = ["craghoppers-1.jpg", "clothing-brand-1.jpg", "arboriculture-comp-1.jpg"];
+
+export const photographyItems: PhotographyItem[] = [
+  {
+    id: "craghoppers",
+    src: "/api/photography/craghoppers-1.jpg",
+    caption: "Craghoppers",
+    category: "Outdoor Brand Photography",
+    independent: true,
+    alt: "People gathered around fire bowls in a sunlit field beside a Craghoppers flag.",
+    width: 3448,
+    height: 4592,
+  },
+  {
+    id: "boys-get-sad-too",
+    src: "/api/photography/clothing-brand-1.jpg",
+    caption: "Boys Get Sad Too",
+    category: "Brand & Lifestyle Photography",
+    independent: true,
+    description: "An independent creative piece celebrating a brand whose message of open conversations around men's mental health reflects our belief in meaningful storytelling. This photograph was not commissioned or endorsed by the brand.",
+    alt: "A person wearing a Boys Get Sad Too T-shirt looks out over the sea from a golden coastal path.",
+    width: 4592,
+    height: 3448,
+  },
+  {
+    id: "arboriculture-competition",
+    src: "/api/photography/arboriculture-comp-1.jpg",
+    caption: "Arboriculture Competition",
+    category: "Event Photography",
+    alt: "A competitor in a helmet and climbing harness suspended among autumn branches during an arboriculture competition.",
+    width: 2584,
+    height: 4592,
+  },
+];
