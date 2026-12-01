@@ -45,8 +45,11 @@ export const getPublicProjects = cache(async () => {
   const existing = projects.findIndex(project => project.slug === dearEvanHansenStudy.slug);
   if (existing >= 0) projects.splice(existing, 1);
   const theatreProject = dearEvanHansenMediaApproved ? await getEditorialProject(dearEvanHansenManifest).catch(() => null) : null;
-  const theatreMedia: ResolvedCaseStudyMedia = dearEvanHansenMediaApproved && theatreProject
-    ? projectMedia(theatreProject)
+  const knownAssets = { manifest: dearEvanHansenManifest,
+    assets: { "vertical-01": `/api/project-media/${dearEvanHansenMediaSlug}/vertical-01.jpg`, "vertical-02": `/api/project-media/${dearEvanHansenMediaSlug}/vertical-02.jpg`, ...(theatreProject?.assets ?? {}) },
+    videos: { "vertical-01": `/api/project-media/${dearEvanHansenMediaSlug}/vertical-01.mp4`, "vertical-02": `/api/project-media/${dearEvanHansenMediaSlug}/vertical-02.mp4`, ...(theatreProject?.videos ?? {}) },
+  };
+  const theatreMedia: ResolvedCaseStudyMedia = dearEvanHansenMediaApproved ? projectMedia(knownAssets)
     : { landscape: null, vertical: [], photography: [] };
   theatreMedia.vertical = theatreMedia.vertical.map(film => ({ ...film, ...dearEvanHansenFilms[film.id as keyof typeof dearEvanHansenFilms] }));
   if (dearEvanHansenMediaApproved) projects.push({ slug: dearEvanHansenStudy.slug, featured: false, displayOrder: 1,
