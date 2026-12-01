@@ -28,9 +28,13 @@ export type PortfolioProject = {
   duration?: string;
   featured?: boolean;
   caseStudySlug?: string;
+  films?: CaseStudyFilm[];
+  creativeApproach?: string;
+  capabilities?: readonly string[];
+  year?: number;
 };
 
-export type ProjectClassification = "Commissioned client work" | "Independent campaign concept" | "Personal creative project";
+export type ProjectClassification = "Client production" | "Commissioned client work" | "Independent campaign concept" | "Personal creative project";
 
 export type CaseStudy = {
   slug: string;
@@ -63,6 +67,7 @@ export type CaseStudy = {
 };
 
 export type CaseStudyFilm = {
+  description?: string;
   id: string;
   label: string;
   aspectRatio: "16:9" | "9:16";

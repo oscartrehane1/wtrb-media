@@ -406,3 +406,27 @@ h1, h2, h3 { font-weight: 500; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Public portfolio: shared editorial rhythm, native portrait-led presentation. */
+.portfolio-project__media { border: 0; }
+.portfolio-project__placeholder::after { display: none; }
+.portfolio-project__editorial { display: flex; flex-direction: column; align-items: flex-start; gap: .85rem; padding-top: 1.5rem; }
+.portfolio-project__byline, .portfolio-project__category, .portfolio-project__capabilities { color: var(--sage); font-size: .8rem; line-height: 1.6; }
+.portfolio-project__title { font-size: clamp(2rem, 4vw, 4rem); font-weight: 500; line-height: 1.06; letter-spacing: -.035em; }
+.portfolio-project__intro { max-width: 48ch; color: var(--ivory); font-size: clamp(.95rem, 1.2vw, 1.1rem); line-height: 1.7; }
+.portfolio-project__explore { margin-top: .6rem; padding-bottom: .35rem; border-bottom: 1px solid var(--sage); font-size: .85rem; }
+.portfolio-project--portrait { grid-column: 1 / -1; }
+.portfolio-project--portrait .portfolio-project__media { aspect-ratio: 9 / 16; width: min(100%, 23rem); }
+.portfolio-project--portrait .portfolio-project__button:hover img { transform: none; }
+@media (min-width: 768px) {
+ .portfolio-project--portrait .portfolio-project__button { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 7rem); align-items: center; }
+ .portfolio-project--portrait .portfolio-project__editorial { padding: 0; }
+}
+
+.media-dialog__panel { overflow-y: auto; overscroll-behavior: contain; }
+.media-dialog__stage { flex-shrink: 0; }
+.media-dialog__caption > section { grid-column: 1 / -1; }
+.media-dialog__caption > section p { max-width: 65ch; line-height: 1.7; }
+.media-dialog__caption [aria-label="Project films"] { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .75rem; }
+.media-dialog__caption [aria-label="Project films"] p { flex-basis: 100%; }
+.media-dialog__caption [aria-pressed="true"] { border-color: var(--ivory); }

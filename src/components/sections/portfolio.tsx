@@ -20,33 +20,25 @@ export function Portfolio({ projects, listing = false }: PortfolioProps & { list
       <div className="portfolio-grid" data-layout={projects.length === 1 ? "single" : projects.length === 2 ? "pair" : "grid"}>
         {projects.map((project, index) => {
           const playable = Boolean(project.youtubeVideoId || project.video || project.externalUrl);
-          return (
-            <Reveal key={project.id} className="portfolio-project" delay={Math.min(index, 4) * 0.06}>
-              {playable ? <button
-                className="portfolio-project__button"
-                type="button"
-                onClick={() => setActiveProject(project)}
-                aria-label={`${playable ? "Play" : "View"} ${project.title}`}
-              >
-                <span className="portfolio-project__media">
-                  <PortfolioThumbnail poster={project.poster} featured={project.featured} category={project.category} />
-                  <span className="portfolio-project__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="m9 5 11 7-11 7z" /></svg></span>
-                  <span className="portfolio-project__action" aria-hidden="true">{playable ? "Play film" : "View project"}</span>
-                </span>
-                <span className="portfolio-project__meta">
-                  <span><strong>{project.title}</strong><small>{project.clientType}</small></span>
-                  <span><small>{project.category}</small><small>{project.duration}</small></span>
-                </span>
-              </button> : <Link className="portfolio-project__button" href={`/work/${project.id}`}>
-                <span className="portfolio-project__media">
-                  <PortfolioThumbnail poster={project.poster} featured={project.featured} category={project.category} />
-                  <span className="portfolio-project__action" aria-hidden="true">View project ↗</span>
-                </span>
-                <span className="portfolio-project__meta"><span><strong>{project.title}</strong><small>{project.clientType}</small></span><span><small>{project.category}</small></span></span>
-              </Link>}
-              {playable && project.caseStudySlug ? <Link className="portfolio-project__link" href={`/work/${project.caseStudySlug}`}>View case study: {project.title} <span aria-hidden="true">↗</span></Link> : null}
-            </Reveal>
-          );
+          const portrait = project.aspectRatio === "9:16" || project.aspectRatio === "4:5";
+          const presentation = <>
+            <span className="portfolio-project__media">
+              <PortfolioThumbnail poster={project.poster} featured={project.featured} category={project.category} contain={portrait} />
+            </span>
+            <span className="portfolio-project__editorial">
+              <span className="portfolio-project__byline">{project.clientType}{project.year ? ` · ${project.year}` : ""}</span>
+              <strong className="portfolio-project__title">{project.title}</strong>
+              <span className="portfolio-project__category">{project.category}</span>
+              <span className="portfolio-project__intro">{project.description}</span>
+              {project.capabilities?.length ? <span className="portfolio-project__capabilities">{project.capabilities.slice(0, 4).join(" · ")}</span> : null}
+              <span className="portfolio-project__explore">Explore project <span aria-hidden="true">↗</span></span>
+            </span>
+          </>;
+          return <Reveal key={project.id} className={`portfolio-project portfolio-project--${portrait ? "portrait" : "landscape"}`} delay={Math.min(index, 4) * 0.06}>
+            {playable ? <button className="portfolio-project__button" type="button" onClick={() => setActiveProject(project)} aria-label={`Explore ${project.title}`}>{presentation}</button>
+              : project.caseStudySlug ? <Link className="portfolio-project__button" href={`/work/${project.caseStudySlug}`}>{presentation}</Link>
+                : <div className="portfolio-project__button">{presentation}</div>}
+          </Reveal>;
         })}
       </div>
       {!listing && projects.length ? <Link className="portfolio-project__link" href="/work">Explore all work <span aria-hidden="true">↗</span></Link> : null}

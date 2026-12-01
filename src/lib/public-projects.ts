@@ -1,10 +1,11 @@
+import { dearEvanHansenStudy, dearEvanHansenCard, dearEvanHansenMediaApproved, dearEvanHansenMediaSlug, dearEvanHansenFilms, dearEvanHansenManifest } from "@/content/dear-evan-hansen";
 import "server-only";
 import { cache } from "react";
 import { caseStudies } from "@/content/case-studies";
 import { portfolioProjects } from "@/content/portfolio";
 import { getBlobMedia } from "./blob-media";
 import { resolveCaseStudyMedia } from "./case-study-media-resolver";
-import { allowLegacyOslo, getLiveManifest, getProjectCatalogue } from "./project-blob";
+import { allowLegacyOslo, getLiveManifest, getProjectCatalogue, getEditorialProject } from "./project-blob";
 import { orderProjects } from "./project-discovery";
 import { isProjectSlug, osloSlug } from "./project-manifest";
 import { manifestToStudy, projectCard, projectMedia } from "./project-presentation";
@@ -24,7 +25,7 @@ export const getPublicProjects = cache(async () => {
   const legacyAssets = includeLegacy ? await getBlobMedia() : undefined;
   const legacyMedia = legacyAssets ? resolveCaseStudyMedia(legacy, legacyAssets, legacyCard) : undefined;
   const legacyPoster = legacyAssets?.thumbnails["work-01"];
-  const projects = catalogue.projects.map<PublicProject>((project) => {
+  const projects = catalogue.projects.filter(project => ![dearEvanHansenMediaSlug, "dear-evan-hansen"].includes(project.manifest.slug)).map<PublicProject>((project) => {
     const { manifest } = project;
     const isOslo = manifest.slug === osloSlug;
     const study = { ...manifestToStudy(project), ...(isOslo ? {
@@ -40,7 +41,22 @@ export const getPublicProjects = cache(async () => {
       card: { ...legacyCard, poster: legacyPoster ?? legacyMedia.landscape?.poster ?? null,
         video: legacyAssets?.videos["work-01"] ?? legacyCard.video }, socialImage: legacyPoster });
   }
-  return orderProjects(projects);
+  // This editorial entry cannot be replaced by an unreviewed uploaded manifest.
+  const existing = projects.findIndex(project => project.slug === dearEvanHansenStudy.slug);
+  if (existing >= 0) projects.splice(existing, 1);
+  const theatreProject = dearEvanHansenMediaApproved ? await getEditorialProject(dearEvanHansenManifest).catch(() => null) : null;
+  const theatreMedia: ResolvedCaseStudyMedia = dearEvanHansenMediaApproved && theatreProject
+    ? projectMedia(theatreProject)
+    : { landscape: null, vertical: [], photography: [] };
+  theatreMedia.vertical = theatreMedia.vertical.map(film => ({ ...film, ...dearEvanHansenFilms[film.id as keyof typeof dearEvanHansenFilms] }));
+  if (dearEvanHansenMediaApproved) projects.push({ slug: dearEvanHansenStudy.slug, featured: false, displayOrder: 1,
+    study: dearEvanHansenStudy, media: theatreMedia,
+    card: { ...dearEvanHansenCard, year: 2026, films: [...theatreMedia.vertical, ...(theatreMedia.landscape ? [theatreMedia.landscape] : []), ...(theatreMedia.additionalLandscape ?? [])], creativeApproach: dearEvanHansenStudy.creativeStrategy, capabilities: ["Live performance cinematography", "Promotional filmmaking", "Social media content", "Vox pop interviews", "Creative editing", "Audio restoration and mastering", "Sound design", "Motion graphics", "Rotoscoping and compositing", "Visual finishing"], video: theatreMedia.vertical[0]?.video ?? null, poster: theatreMedia.vertical[0]?.poster ?? null } });
+  return orderProjects(projects.map(project => ({ ...project, card: { ...project.card,
+    films: project.card.films ?? [...(project.media.landscape ? [project.media.landscape] : []), ...(project.media.additionalLandscape ?? []), ...project.media.vertical],
+    creativeApproach: project.card.creativeApproach ?? project.study.creativeStrategy,
+    capabilities: project.card.capabilities ?? project.study.deliverables,
+  } })));
 });
 
 export const getPublicProject = cache(async (slug: string) => {
@@ -48,6 +64,7 @@ export const getPublicProject = cache(async (slug: string) => {
   const project = (await getPublicProjects()).find((item) => item.slug === slug);
   if (!project) return null;
   try {
+    if (slug === dearEvanHansenStudy.slug) return project;
     if (slug === osloSlug) return await allowLegacyOslo() ? project : null;
     const current = await getLiveManifest(slug);
     return current.kind === "valid" && current.manifest.publicationStatus === "published" ? project : null;

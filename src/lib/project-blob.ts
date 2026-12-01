@@ -57,3 +57,17 @@ export function projectAssetStore(slug: string, filename: string, signal: AbortS
     read: (_filename: string, range?: string) => readPrivateBlob(pathname, signal, range),
   };
 }
+
+/** Locally approved editorial metadata; discover uploaded assets using the shared resolver. */
+export async function getEditorialProject(manifest: import("./project-manifest").ProjectManifest) {
+  if (!configured()) return null;
+  const result = await discoverProjects({
+    list: async options => {
+      const result = await store.list({ ...options, prefix: `${projectPrefix}${manifest.slug}/` });
+      return { ...result, blobs: [...result.blobs, ...(options.cursor ? [] : [{ pathname: `${projectPrefix}${manifest.slug}/project.json`, etag: "editorial", uploadedAt: new Date(0) }])] };
+    },
+    manifest: async pathname => pathname === `${projectPrefix}${manifest.slug}/project.json`
+      ? { size: Buffer.byteLength(JSON.stringify(manifest)), stream: new Response(JSON.stringify(manifest)).body! } : null,
+  });
+  return result.projects.find(project => project.manifest.slug === manifest.slug) ?? null;
+}
