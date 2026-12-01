@@ -34,3 +34,6 @@ export const photographyItems: PhotographyItem[] = [
     height: 1400,
   },
 ];
+
+/** Exact, owner-approved public photographs; never expose arbitrary Blob paths. */
+export const photographyFilenames: readonly string[] = ["craghoppers-1.jpg", "clothing-brand-1.jpg", "arboriculture-comp-1.jpg"];
