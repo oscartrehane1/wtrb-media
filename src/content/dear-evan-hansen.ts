@@ -12,8 +12,8 @@ export const dearEvanHansenStudy: CaseStudy = {
   status: "Promotional films completed for Milton Musical Society’s 2026 production.",
   disclaimer: "The full-show recording is for private cast viewing and is not available on this website.",
   summary: "Promotional films for Milton Musical Society’s 2026 production of Dear Evan Hansen, capturing the emotion, energy and storytelling of live musical theatre in the United Kingdom.",
-  objective: "Create distinct promotional films for the final performance and a lasting celebration of the completed production, without claiming measurable ticket sales results or responsibility for the wider marketing campaign.",
-  targetAudience: "The cast and production team for the private recording; theatre audiences for the promotional films, subject to permission.",
+  objective: "Create distinct promotional films to build excitement for the final performance and celebrate the completed production.",
+  targetAudience: "Theatre audiences, the production’s supporters and Milton Musical Society’s wider community.",
   creativeStrategy: "The production’s themes of digital communication, human connection and belonging informed the visual identity of the films.\n\nCustom animated review graphics draw inspiration from digital interfaces, combining illuminated scanning effects with bespoke sound design. Cinematic lighting enhancement preserves the atmosphere of the original stage production, whilst detailed audio restoration creates a more polished listening experience.\n\nThe flagship recap concludes with manually rotoscoped typography, integrating the production’s title into an intimate moment between the central characters.",
   productionApproach: "Live performance cinematography and audience interviews combine with creative editing, motion graphics and compositing. Cinematic lighting enhancement preserves the theatrical lighting design, while audio restoration, mastering and detailed sound design translate the live experience into polished digital content.",
   deliverables: ["Production Recap — flagship vertical promotional film", "Final Performance Promo — vertical social film"],
@@ -30,7 +30,7 @@ export const dearEvanHansenCard: PortfolioProject = {
 
 export const dearEvanHansenFilms = {
   "vertical-01": { label: "Production Recap", description: "An emotionally driven recap combining performance footage, audience interviews and critical acclaim, with bespoke motion graphics, cinematic lighting enhancement and carefully crafted sound design." },
-  "vertical-02": { label: "Final Performance Promo", description: "Live performance footage and vox pop interviews, edited to generate excitement for the production’s final performance. No ticket sales outcomes are claimed." },
+  "vertical-02": { label: "Final Performance Promo", description: "Live performance footage and vox pop interviews, edited to generate excitement for the production’s final performance." },
 };
 
 export const dearEvanHansenManifest = {

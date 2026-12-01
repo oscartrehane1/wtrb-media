@@ -525,3 +525,19 @@ p { line-height:1.7; }
 .contact-note { font-size:var(--type-support); color:var(--sage); }
 .case-study__content .capability-groups h3 { font-size:var(--type-support); font-weight:600; }
 .case-study__content .capability-groups p { font-size:var(--type-support); }
+/* A landscape feature must not leave an empty grid cell beside a portrait feature. */
+.portfolio-project--landscape { grid-column:1 / -1; }
+.portfolio-project__title { color:var(--ivory); }
+.portfolio-project--landscape .portfolio-project__capabilities { display:none; }
+@media(min-width:768px) {
+ .portfolio-project--landscape .portfolio-project__editorial { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:var(--space-16); row-gap:var(--space-3); }
+ .portfolio-project--landscape .portfolio-project__byline { grid-column:1; grid-row:1; }
+ .portfolio-project--landscape .portfolio-project__title { grid-column:1; grid-row:2; }
+ .portfolio-project--landscape .portfolio-project__category { grid-column:1; grid-row:3; }
+ .portfolio-project--landscape .portfolio-project__intro { grid-column:2; grid-row:1 / 3; }
+ .portfolio-project--landscape .portfolio-project__explore { grid-column:2; grid-row:3; justify-self:start; margin:0; }
+}
+.case-study__hero { padding-top:calc(var(--header-height) + var(--space-12)); padding-bottom:var(--space-12); }
+.case-study > .case-media,.case-study > .detail-cta { max-width:80rem; }
+@media(max-width:767px) { .case-study__hero { padding-top:calc(var(--header-height) + var(--space-8)); padding-bottom:var(--space-8); } }
+.case-study__disclaimer { background:transparent; border:0; padding:0; margin-top:var(--space-6); }

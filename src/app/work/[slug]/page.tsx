@@ -35,12 +35,12 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       <SiteHeader />
       <main id="case-study-content" className="case-study">
         <header className="case-study__hero page-shell">
-          <p className="eyebrow">{study.classification}</p>
+          <p className="eyebrow">{study.sector}</p>
           <h1>{study.title}</h1>
           {study.subtitle ? <p className="eyebrow">{study.subtitle}</p> : null}
           <p className="project-meta">{card.clientType}{card.year ? ` · ${card.year}` : ""}</p>
           <p className="case-study__summary">{study.summary}</p>
-          <dl><div><dt>Sector</dt><dd>{study.sector}</dd></div><div><dt>Status</dt><dd>{study.status}</dd></div></dl>
+          {!card.year ? <dl><div><dt>Sector</dt><dd>{study.sector}</dd></div><div><dt>Status</dt><dd>{study.status}</dd></div></dl> : null}
           {study.disclaimer ? <p className="case-study__disclaimer">{study.disclaimer}</p> : null}
         </header>
 
@@ -51,7 +51,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           {card.capabilityGroups?.length ? <section className="capability-groups"><h2>Production capabilities</h2>{card.capabilityGroups.map(group=><div key={group.title}><h3>{group.title}</h3><p>{group.description}</p></div>)}</section> : null}
           <section><h2>Project objective</h2><p>{study.objective}</p></section>
           <section><h2>Audience</h2><p>{study.targetAudience}</p></section>
-          <section><h2>Creative strategy</h2><p>{study.creativeStrategy}</p></section>
+          <section><h2>Creative approach</h2><p>{study.creativeStrategy}</p></section>
           {study.productionApproach ? <section><h2>Production approach</h2><p>{study.productionApproach}</p></section> : null}
 
           {([
