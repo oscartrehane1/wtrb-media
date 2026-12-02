@@ -51,9 +51,11 @@ export function PhotographyGallery({ items }: PhotographyGalleryProps) {
     };
     updateActiveSlide();
     track.addEventListener("scroll", updateActiveSlide, { passive: true });
+    window.addEventListener("resize", updateActiveSlide);
     return () => {
       cancelAnimationFrame(frame);
       track.removeEventListener("scroll", updateActiveSlide);
+      window.removeEventListener("resize", updateActiveSlide);
     };
   }, []);
 

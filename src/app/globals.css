@@ -573,7 +573,7 @@ p { line-height:1.7; }
 .photo-slide figcaption small { font-size:.8125rem; color:var(--sage); }
 .lightbox { z-index:1100; background:var(--obsidian); }
 .lightbox__footer { flex-shrink:0; padding-top:1rem; }
-.lightbox__caption { max-width:42rem; }
+.lightbox__footer > .lightbox__caption { display:block; max-width:42rem; }
 .lightbox__footer small { font-size:.8125rem; line-height:1.5; }
 .lightbox__footer .lightbox__description { margin-top:.5rem; font-size:.875rem; line-height:1.5; color:var(--body-text); }
 @media (min-width:900px) {
