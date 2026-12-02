@@ -1,0 +1,22 @@
+{
+  "name": "wtrb-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "wrangler dev --local --config wrangler.jsonc",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "@playwright/test": "^1.65.2",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.170.0"
+  },
+  "overrides": {
+    "ws": "^8.23.0"
+  }
+}

@@ -82,10 +82,15 @@ test("portfolio renders empty, single, pair and grid layouts with native links a
     const html = renderToStaticMarkup(createElement(Portfolio, { projects: cards.slice(0, count) }));
     assert.match(html, new RegExp(`data-layout="${expected}"`));
     assert.equal(html.includes("New work will appear here"), count === 0);
-    assert.equal(html.includes('aria-label="Play first"'), count > 0);
+    assert.equal(html.includes('aria-label="Explore first"'), count > 0);
     assert.equal(html.includes('href="/work/second"'), count > 1);
     assert.doesNotMatch(html, /never-preload|<video|Demonstration project/);
   }
+  const portrait = renderToStaticMarkup(createElement(Portfolio, { projects: [{ ...card("portrait", true), aspectRatio: "9:16", year: 2026 }] }));
+  assert.match(portrait, /portfolio-project--portrait/);
+  assert.match(portrait, /2026/);
+  assert.equal((portrait.match(/aria-label="Explore portrait"/g) ?? []).length, 1);
+  assert.doesNotMatch(portrait, /View case study:/);
   const css = readFileSync(resolve(root, "app/globals.css"), "utf8");
   assert.match(css, /\.portfolio-grid \{[^}]*grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(css, /data-layout="single"[^}]*grid-template-columns: minmax\(0, 1fr\)/);

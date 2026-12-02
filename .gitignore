@@ -22,3 +22,19 @@ next-env.d.ts
 # system and editor files
 .DS_Store
 *.swp
+
+# Isolated Cloudflare build/runtime outputs
+/.cloudflare-build/
+/cloudflare/node_modules/
+/cloudflare/dist/
+/cloudflare/.wrangler/
+/cloudflare/.dev.vars*
+/cloudflare/test-results/
+/cloudflare/migration/*.private.json
+
+# Private infrastructure records and local backups
+/cloudflare/docs/dns/
+/cloudflare/docs/observed-r2-inventory.json
+*.bak
+*.pem
+*.key

@@ -8,7 +8,6 @@ import { PhotographyGallery } from "@/components/sections/photography-gallery";
 import { Portfolio } from "@/components/sections/portfolio";
 import { Services } from "@/components/sections/services";
 import { Sectors } from "@/components/sections/sectors";
-import { Strategy } from "@/components/sections/strategy";
 import { photographyItems } from "@/content/photography";
 import { heroMedia } from "@/content/portfolio";
 import { getBlobMedia } from "@/lib/blob-media";
@@ -39,7 +38,6 @@ export default async function Home() {
         <Hero media={resolvedHero} />
         <Portfolio projects={projects.map(({ card }) => card)} />
         <PhotographyGallery items={photographyItems} />
-        <Strategy />
         <Services />
         <Approach />
         <Sectors />

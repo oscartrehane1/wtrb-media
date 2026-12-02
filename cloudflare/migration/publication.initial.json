@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "projects": {
+    "oslo-before-the-winter": {
+      "published": true,
+      "assets": [
+        "/api/portfolio/oslo-2026/horizontal-01.mp4",
+        "/api/portfolio/oslo-2026/horizontal-01.jpg",
+        "/api/portfolio/oslo-2026/vertical-01.mp4",
+        "/api/portfolio/oslo-2026/vertical-01.jpg"
+      ]
+    },
+    "dear-evan-hansen-2026": {
+      "published": true,
+      "assets": [
+        "/api/portfolio/dear-evan-hansen-2026/vertical-01.mp4",
+        "/api/portfolio/dear-evan-hansen-2026/vertical-01.jpg",
+        "/api/portfolio/dear-evan-hansen-2026/vertical-02.mp4",
+        "/api/portfolio/dear-evan-hansen-2026/vertical-02.jpg"
+      ]
+    }
+  },
+  "assets": {
+    "/api/media/hero-desktop.mp4": {
+      "key": "hero/hero-desktop.mp4",
+      "bucket": "public",
+      "mime": "video/mp4",
+      "enabled": true
+    },
+    "/api/media/hero-mobile.mp4": {
+      "key": "hero/hero-mobile.mp4",
+      "bucket": "public",
+      "mime": "video/mp4",
+      "enabled": true
+    },
+    "/api/portfolio/oslo-2026/horizontal-01.mp4": {
+      "key": "portfolio/oslo-2026/horizontal-01.mp4",
+      "bucket": "public",
+      "mime": "video/mp4",
+      "enabled": true
+    },
+    "/api/portfolio/oslo-2026/horizontal-01.jpg": {
+      "key": "portfolio/oslo-2026/horizontal-01.jpg",
+      "bucket": "public",
+      "mime": "image/jpeg",
+      "enabled": true
+    },
+    "/api/portfolio/oslo-2026/vertical-01.mp4": {
+      "key": "portfolio/oslo-2026/vertical-01.mp4",
+      "bucket": "public",
+      "mime": "video/mp4",
+      "enabled": true
+    },
+    "/api/portfolio/oslo-2026/vertical-01.jpg": {
+      "key": "portfolio/oslo-2026/vertical-01.jpg",
+      "bucket": "public",
+      "mime": "image/jpeg",
+      "enabled": true
+    },
+    "/api/portfolio/dear-evan-hansen-2026/vertical-01.mp4": {
+      "key": "portfolio/dear-evan-hansen-2026/vertical-01.mp4",
+      "bucket": "public",
+      "mime": "video/mp4",
+      "enabled": true
+    },
+    "/api/portfolio/dear-evan-hansen-2026/vertical-01.jpg": {
+      "key": "portfolio/dear-evan-hansen-2026/vertical-01.jpg",
+      "bucket": "public",
+      "mime": "image/jpeg",
+      "enabled": true
+    },
+    "/api/portfolio/dear-evan-hansen-2026/vertical-02.mp4": {
+      "key": "portfolio/dear-evan-hansen-2026/vertical-02.mp4",
+      "bucket": "public",
+      "mime": "video/mp4",
+      "enabled": true
+    },
+    "/api/portfolio/dear-evan-hansen-2026/vertical-02.jpg": {
+      "key": "portfolio/dear-evan-hansen-2026/vertical-02.jpg",
+      "bucket": "public",
+      "mime": "image/jpeg",
+      "enabled": true
+    },
+    "/api/photography/craghoppers-1.jpg": {
+      "key": "projects/photography/craghoppers-1.jpg",
+      "bucket": "public",
+      "mime": "image/jpeg",
+      "enabled": true
+    },
+    "/api/photography/clothing-brand-1.jpg": {
+      "key": "projects/photography/clothing-brand-1.jpg",
+      "bucket": "public",
+      "mime": "image/jpeg",
+      "enabled": true
+    },
+    "/api/photography/arboriculture-comp-1.jpg": {
+      "key": "projects/photography/arboriculture-comp-1.jpg",
+      "bucket": "public",
+      "mime": "image/jpeg",
+      "enabled": true
+    },
+    "/api/media/hero-poster.jpg": {
+      "key": "hero/hero-poster.jpg",
+      "bucket": "public",
+      "mime": "image/jpeg",
+      "enabled": false
+    }
+  }
+}

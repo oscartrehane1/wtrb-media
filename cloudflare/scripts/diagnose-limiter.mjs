@@ -1,0 +1,6 @@
+import { Miniflare,convertV4MiniflareOptions } from 'miniflare';
+import { build } from 'esbuild';
+import { resolve } from 'node:path';
+const result=await build({stdin:{contents:`import {checkRateLimit} from './src/lib/enquiry/rate-limit.ts';export default {async fetch(request,env){const transport=async (...args)=>{try{const r=await fetch(...args);return r;}catch(e){throw new Error('Transport '+e.name+': '+e.message);}};let failure='';const value=await checkRateLimit('diagnostic-runtime',{environment:env,fetcher:async(...args)=>{try{return await transport(...args);}catch(e){failure=e.message;throw e;}}});return Response.json({value,failure});}};`,resolveDir:process.cwd()},bundle:true,format:'esm',platform:'browser',external:['node:crypto'],write:false});
+const mf=new Miniflare(convertV4MiniflareOptions({modules:true,script:result.outputFiles[0].text,compatibilityDate:'2026-12-02',compatibilityFlags:['nodejs_compat'],bindings:{UPSTASH_REDIS_REST_URL:process.env.UPSTASH_REDIS_REST_URL,UPSTASH_REDIS_REST_TOKEN:process.env.UPSTASH_REDIS_REST_TOKEN,RATE_LIMIT_SALT:'runtime-diagnostic'}}));
+try{const r=await mf.dispatchFetch('https://example.test');console.log(await r.json());}finally{await mf.dispose();}

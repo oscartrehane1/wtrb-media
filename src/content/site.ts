@@ -8,6 +8,14 @@ export const navigationItems = [
 
 export const serviceCategories = [
   {
+    title: "Event & Production Videography",
+    shortDescription: "Capture live performances and events, with focused promotional edits for wider audiences.",
+    challenge: "You need to preserve a live experience while creating useful promotional content around it.",
+    approach: "We plan around the performance, venue and intended audience, with rights and viewing permissions agreed before distribution.",
+    deliverables: ["Private performance recordings", "Landscape highlights films", "Vertical promotional edits"],
+    connection: "A considered recording and a family of promotional edits can preserve an event and extend its reach.",
+  },
+  {
     title: "Campaign Strategy & Creative Direction",
     shortDescription: "Define the objective, audience, message and creative idea before production begins.",
     challenge: "You need content that looks distinctive, but you also need clarity about who it is for, what it should communicate and what action it should support.",
@@ -42,11 +50,18 @@ export const serviceCategories = [
 ] as const;
 
 export const approachStages = [
-  { title: "Discover", description: "Understand the brand, audience, challenge and commercial objective." },
-  { title: "Plan", description: "Develop the campaign concept, creative direction, deliverables and production plan." },
-  { title: "Create", description: "Produce and edit compelling films, photography and content assets." },
-  { title: "Launch", description: "Prepare and coordinate content for its intended channels and campaign rollout." },
-  { title: "Learn", description: "Review performance against agreed objectives and identify opportunities to improve." },
+  {
+    title: "Strategy",
+    description: "Understanding your brand, your audience and your objectives before the camera rolls.",
+  },
+  {
+    title: "Production",
+    description: "Cinematic, story-led creative production that brings your message to life.",
+  },
+  {
+    title: "Delivery",
+    description: "Purposeful, platform-ready content designed around how and where your audience engages.",
+  },
 ] as const;
 
 export const sectors = [

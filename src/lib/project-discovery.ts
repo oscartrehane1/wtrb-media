@@ -3,7 +3,7 @@ import { isProjectSlug, manifestLimit, osloSlug, parseProjectFilename, parseProj
 type Entry = { pathname: string; etag: string; uploadedAt: Date };
 export type ProjectStore = {
   list: (options: { prefix: string; cursor?: string; limit: number }) => Promise<{ blobs: Entry[]; hasMore: boolean; cursor?: string }>;
-  manifest: (pathname: string) => Promise<{ size: number; stream: ReadableStream<Uint8Array> } | null>;
+  manifest: (pathname: string) => Promise<{ size: number; stream: ReadableStream<Uint8Array>; etag?: string } | null>;
 };
 export type DiscoveredProject = { manifest: ProjectManifest; assets: Record<string, string>; videos: Record<string, string> };
 
@@ -34,7 +34,7 @@ export async function readManifest(store: Pick<ProjectStore, "manifest">, slug: 
   }
   try {
     const manifest = parseProjectManifest(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, length))), slug);
-    if (manifest) return { kind: "valid", manifest } as const;
+    if (manifest) return { kind: "valid", manifest, etag: result.etag } as const;
   } catch {
     // A malformed upload affects only this project.
   }

@@ -28,9 +28,15 @@ export type PortfolioProject = {
   duration?: string;
   featured?: boolean;
   caseStudySlug?: string;
+  films?: CaseStudyFilm[];
+  creativeApproach?: string;
+  overview?: string;
+  capabilityGroups?: { title: string; description: string }[];
+  capabilities?: readonly string[];
+  year?: number;
 };
 
-export type ProjectClassification = "Commissioned client work" | "Independent campaign concept" | "Personal creative project";
+export type ProjectClassification = "Client production" | "Commissioned client work" | "Independent campaign concept" | "Personal creative project";
 
 export type CaseStudy = {
   slug: string;
@@ -63,6 +69,7 @@ export type CaseStudy = {
 };
 
 export type CaseStudyFilm = {
+  description?: string;
   id: string;
   label: string;
   aspectRatio: "16:9" | "9:16";
@@ -75,6 +82,9 @@ export type CaseStudyPhoto = { id: string; src: string; alt: string; caption: st
 export type ResolvedCaseStudyMedia = { landscape: CaseStudyFilm | null; additionalLandscape?: CaseStudyFilm[]; vertical: CaseStudyFilm[]; photography: CaseStudyPhoto[] };
 
 export type PhotographyItem = {
+  category?: string;
+  independent?: boolean;
+  description?: string;
   id: string;
   src: string | null;
   alt: string;

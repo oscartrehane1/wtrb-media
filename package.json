@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:studio": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/dev-studio.mjs",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
@@ -11,9 +12,16 @@
     "test": "node --no-warnings --experimental-strip-types --test src/lib/enquiry/*.test.ts src/lib/*.test.ts src/lib/*.test.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1173.0",
+    "@aws-sdk/client-s3": "^3.1173.0",
+    "@aws-sdk/client-sts": "^3.1173.0",
+    "@aws-sdk/credential-providers": "^3.1173.0",
+    "@aws-sdk/lib-dynamodb": "^3.1173.0",
+    "@aws-sdk/s3-request-presigner": "^3.1173.0",
     "@vercel/blob": "^2.9.0",
     "motion": "latest",
     "next": "16.4.6",
+    "next-auth": "^5.0.0-beta.32",
     "react": "latest",
     "react-dom": "latest"
   },
